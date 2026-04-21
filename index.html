@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>📱 IELTS 7+ · 3 Month Plan</title>
+  <!-- Mobile friendly meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7efe4;
+      font-family: 'Quicksand', sans-serif;
+      padding: 16px 12px 32px;
+      color: #1f2e1b;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Header - compact for mobile */
+    .mobile-header {
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #1b4b2b, #2e6a3e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-months {
+      background: #d4bd9e;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e3c2c;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .ai-coach {
+      background: #e9ddcf;
+      border-radius: 30px;
+      padding: 10px 16px;
+      margin: 12px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-left: 6px solid #1e4a2c;
+    }
+
+    .ai-coach i {
+      font-size: 1.5rem;
+      color: #1e4a2c;
+    }
+
+    /* Month pills */
+    .month-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .month-pill {
+      background: #fff7ef;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      border: 1px solid #dccbb8;
+    }
+
+    /* Day cards - stacked mobile style */
+    .day-card-mobile {
+      background: #fffcf8;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 18px rgba(60, 40, 20, 0.06);
+      border: 1px solid #efdfcf;
+      transition: all 0.1s;
+    }
+
+    .day-header-mobile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed #cfbaa3;
+      padding-bottom: 8px;
+    }
+
+    .day-name-big {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2a5433;
+      letter-spacing: -0.5px;
+    }
+
+    .day-emoji {
+      font-size: 2rem;
+    }
+
+    .task-mobile {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1e4d7;
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #1d2e1a;
+    }
+
+    .task-mobile:last-child {
+      border-bottom: none;
+    }
+
+    .task-icon {
+      width: 26px;
+      text-align: center;
+      font-size: 1.2rem;
+      color: #4e7846;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .tag {
+      background: #e3d2be;
+      border-radius: 30px;
+      padding: 2px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      color: #2f4e28;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .ai-chip {
+      background: #1f3f2a;
+      color: #f2e6d9;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 8px;
+      display: inline-block;
+    }
+
+    .mock-highlight {
+      background: #f3ede4;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 8px;
+      font-weight: 700;
+      color: #1f4622;
+      border-left: 6px solid #3b7844;
+    }
+
+    /* Progress tracker */
+    .tracker-section {
+      background: #f3eadf;
+      border-radius: 36px;
+      padding: 18px 16px;
+      margin: 24px 0 20px;
+    }
+
+    .tracker-title {
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 8px;
+    }
+
+    .check-day {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffbf7;
+      padding: 6px 8px;
+      border-radius: 40px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .check-day input {
+      width: 22px;
+      height: 22px;
+      accent-color: #2f6e3b;
+      margin: 0;
+    }
+
+    .check-day label {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .reset-button {
+      background: #ddd0bf;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 18px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #1f3c22;
+      border: 1px solid #bba690;
+      transition: 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reset-button:active {
+      background: #cbb79f;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 16px;
+      color: #5e6e50;
+      font-weight: 500;
+    }
+
+    /* small spacers */
+    .micro-meta {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-top: 3px;
+    }
+
+    /* highlight sunday */
+    .sunday-card {
+      background: #f6ede1;
+      border: 2px solid #b8a48b;
+    }
+
+    /* tap friendly */
+    button, .check-day {
+      cursor: pointer;
+    }
+
+    /* guarantee no overflow */
+    img, svg, i {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  
+  <!-- Mobile header -->
+  <div class="mobile-header">
+    <h1>
+      IELTS 7+ 
+      <span style="font-size: 1.2rem; font-weight: 500; color: #5b7650;">· 3mo</span>
+    </h1>
+    <span class="badge-months"><i class="far fa-calendar-check"></i> CONSEQUENT · EVERY DAY</span>
+  </div>
+
+  <!-- DeepSeek AI coach + months -->
+  <div class="ai-coach">
+    <i class="fas fa-robot"></i>
+    <span><strong>DEEPSEEK EXPERT</strong> · AI speaking partner (MON/TUE/THU)</span>
+  </div>
+
+  <div class="month-row">
+    <span class="month-pill"><i class="far fa-moon"></i> Month 1: Foundation</span>
+    <span class="month-pill"><i class="fas fa-fire"></i> Month 2: Precision</span>
+    <span class="month-pill"><i class="fas fa-crown"></i> Month 3: Mastery</span>
+  </div>
+
+  <!-- ========== MONDAY ========= -->
+  <div class="day-card-mobile">
+    <div class="day-header-mobile">
+      <span class="day-name-big">MON</span>
+      <span class="day-emoji">📅🎧</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-headphones"></i></span>
+      <span class="task-content">FCE – FULL LISTENING <span class="tag">real focus</span></span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-book-open"></i></span>
+      <span class="task-content">READING PASSAGE 1 + KEY WORD TABLE <span class="tag">NOT REAL EXAM</span></span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-comment-dots"></i></span>
+      <span class="task-content">SPEAKING PART 2 – PREP <span class="ai-chip"><i class="fas fa-microchip"></i> DEEPSEEK</span></span>
+    </div>
+    <div class="micro-meta"><i class="far fa-clock"></i> AI deep-dive · part 2</div>
+  </div>
+
+  <!-- ========== TUESDAY ========= -->
+  <div class="day-card-mobile">
+    <div class="day-header-mobile">
+      <span class="day-name-big">TUE</span>
+      <span class="day-emoji">🎧🗣️</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-podcast"></i></span>
+      <span class="task-content">ACTIVE PODCAST – min 10mins</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-comment"></i></span>
+      <span class="task-content">SPEAKING PART 1 <span class="ai-chip"><i class="fas fa-robot"></i> DEEPSEEK</span></span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-book"></i></span>
+      <span class="task-content">READING PASSAGE 2 – VOCABULARY LEARNING</span>
+    </div>
+  </div>
+
+  <!-- ========== WEDNESDAY ========= -->
+  <div class="day-card-mobile">
+    <div class="day-header-mobile">
+      <span class="day-name-big">WED</span>
+      <span class="day-emoji">🎯📝</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-headphones"></i></span>
+      <span class="task-content">CAMBRIDGE – FULL LISTENING</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-pencil-alt"></i></span>
+      <span class="task-content">DICTATE PART 4 OF LISTENING</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-hourglass-start"></i></span>
+      <span class="task-content">READING PASSAGE 1 – PRACTICE <span class="tag">REAL EXAM</span></span>
+    </div>
+  </div>
+
+  <!-- ========== THURSDAY ========= -->
+  <div class="day-card-mobile">
+    <div class="day-header-mobile">
+      <span class="day-name-big">THU</span>
+      <span class="day-emoji">📖🧘</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-search"></i></span>
+      <span class="task-content">ANALYZE PASSAGE 1 – VOCAB + KEY WORD TABLE</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-video"></i></span>
+      <span class="task-content">TED-ED / PODCAST – active relax</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-comments"></i></span>
+      <span class="task-content">SPEAKING PART 3 <span style="background:#ddd0bd; padding:2px 8px; border-radius:20px; font-size:0.7rem;">from MON part2</span></span>
+    </div>
+  </div>
+
+  <!-- ========== FRIDAY ========= -->
+  <div class="day-card-mobile">
+    <div class="day-header-mobile">
+      <span class="day-name-big">FRI</span>
+      <span class="day-emoji">⏳📻</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-hourglass-half"></i></span>
+      <span class="task-content">FULL READING – 1 HOUR TIMER <span class="tag">not real exam format</span></span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-headphones"></i></span>
+      <span class="task-content">FULL LISTENING – REAL EXAM MATERIAL</span>
+    </div>
+  </div>
+
+  <!-- ========== SATURDAY ========= -->
+  <div class="day-card-mobile">
+    <div class="day-header-mobile">
+      <span class="day-name-big">SAT</span>
+      <span class="day-emoji">✍️✅</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-edit"></i></span>
+      <span class="task-content">DICTATE PART 4 (listening) OR PODCAST</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-check-circle"></i></span>
+      <span class="task-content"><strong>MUST DO</strong> – LISTENING PART 1 ONLY</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-check-circle"></i></span>
+      <span class="task-content"><strong>MUST DO</strong> – READING PASSAGE 1 ONLY</span>
+    </div>
+  </div>
+
+  <!-- ========== SUNDAY (mock special) ========= -->
+  <div class="day-card-mobile sunday-card">
+    <div class="day-header-mobile">
+      <span class="day-name-big">SUN</span>
+      <span class="day-emoji">🔥🏆</span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-scroll"></i></span>
+      <span class="task-content"><strong>FULL MOCK SESSION</strong></span>
+    </div>
+    <div class="task-mobile">
+      <span class="task-icon"><i class="fas fa-microphone-alt"></i></span>
+      <span class="task-content"><strong>IMPROVE YOUR SPEAKING!!!</strong></span>
+    </div>
+    <div class="mock-highlight">
+      <i class="fas fa-bolt"></i> MOCK · REVIEW · GROW — 7.5+ mindset
+    </div>
+  </div>
+
+  <!-- Progress Tracker for mobile (daily check-in) -->
+  <div class="tracker-section">
+    <div class="tracker-title">
+      <i class="far fa-check-square"></i> WEEKLY PROGRESS · tap to check
+    </div>
+    <div class="checkbox-grid">
+      <div class="check-day"><input type="checkbox" id="monCheck"> <label for="monCheck">MON</label></div>
+      <div class="check-day"><input type="checkbox" id="tueCheck"> <label for="tueCheck">TUE</label></div>
+      <div class="check-day"><input type="checkbox" id="wedCheck"> <label for="wedCheck">WED</label></div>
+      <div class="check-day"><input type="checkbox" id="thuCheck"> <label for="thuCheck">THU</label></div>
+      <div class="check-day"><input type="checkbox" id="friCheck"> <label for="friCheck">FRI</label></div>
+      <div class="check-day"><input type="checkbox" id="satCheck"> <label for="satCheck">SAT</label></div>
+      <div class="check-day"><input type="checkbox" id="sunCheck"> <label for="sunCheck">SUN</label></div>
+    </div>
+    <button class="reset-button" id="resetChecksMobile"><i class="fas fa-undo-alt"></i> reset week checks</button>
+    <p style="font-size:0.8rem; margin-top: 12px; opacity:0.8;"><i class="fas fa-lightbulb"></i> consistency = 7+ · 3 months</p>
+  </div>
+
+  <!-- Footer micro details -->
+  <div class="footer-note">
+    <i class="fas fa-check-circle" style="color:#2f6e3b;"></i> FCE / Cambridge · Dictation Part4 · Keyword tables<br>
+    <span style="font-size:0.8rem;">MON not real exam · WED real exam · SUN full mock</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // mobile-friendly checkboxes reset
+    const checkIds = ['monCheck', 'tueCheck', 'wedCheck', 'thuCheck', 'friCheck', 'satCheck', 'sunCheck'];
+    const resetBtn = document.getElementById('resetChecksMobile');
+    
+    function uncheckAll() {
+      checkIds.forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = false;
+      });
+    }
+
+    resetBtn.addEventListener('click', uncheckAll);
+
+    // Celebration when all checked (fun, not intrusive)
+    const allCbs = checkIds.map(id => document.getElementById(id));
+    
+    function checkAllCelebration() {
+      const allChecked = allCbs.every(cb => cb && cb.checked);
+      if (allChecked) {
+        // show temporary message
+        const tracker = document.querySelector('.tracker-section');
+        const existingMsg = document.getElementById('weekDoneMsg');
+        if (!existingMsg) {
+          const msg = document.createElement('div');
+          msg.id = 'weekDoneMsg';
+          msg.style.marginTop = '14px';
+          msg.style.padding = '10px';
+          msg.style.background = '#2b5e2f';
+          msg.style.color = '#fbf3e6';
+          msg.style.borderRadius = '40px';
+          msg.style.textAlign = 'center';
+          msg.style.fontWeight = '700';
+          msg.innerHTML = '🎉 AMAZING! Week complete · keep momentum! 🎉';
+          tracker.appendChild(msg);
+          setTimeout(() => { if(msg.parentNode) msg.remove(); }, 3500);
+        }
+      }
+    }
+
+    allCbs.forEach(cb => {
+      if (cb) cb.addEventListener('change', checkAllCelebration);
+    });
+
+    // Double tap Sunday mock for encouragement (imagination)
+    const sunCard = document.querySelector('.sunday-card');
+    if (sunCard) {
+      sunCard.addEventListener('dblclick', function() {
+        alert('💪 SUNDAY MOCK = real exam simulation. You are building 7+ stamina!');
+      });
+    }
+
+    // Make AI badges feel interactive (DeepSeek expert)
+    const aiBadges = document.querySelectorAll('.ai-chip');
+    aiBadges.forEach(b => {
+      b.setAttribute('title', '🤖 DeepSeek Expert – your AI speaking coach');
+    });
+
+    // ensure mobile tap highlight
+    console.log('📱 IELTS 7+ mobile planner · share with students');
+  })();
+</script>
+</body>
+</html>
+```
